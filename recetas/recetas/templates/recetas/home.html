@@ -1,0 +1,23 @@
+{% extends 'jona_app/_base.html' %}
+{% load static %}
+
+{% block title %}Bienvenido a RecetasApp{% endblock %}
+
+{% block content %}
+    <header class="hero-section">
+        <div class="hero-text">
+            <h1 class="display-1 fw-bold">RecetasApp</h1>
+            <p class="lead">Las mejores recetas para tu familia</p>
+        </div>
+    </header>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col text-center text-white">
+                <h2>Descubre nuevos sabores</h2>
+                <p>Explora nuestra colección de recetas seleccionadas.</p>
+                <a href="{% url 'recetas-list' %}" class="btn btn-danger btn-lg">Ver todas las recetas</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

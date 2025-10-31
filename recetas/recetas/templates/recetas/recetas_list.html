@@ -1,0 +1,25 @@
+{% extends 'jona_app/_base.html' %}
+
+{% block title %}Nuestras Recetas{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 80px;">
+    <h1 class="text-center text-white my-4">Explora Nuestras Recetas</h1>
+    <div class="row">
+        {% for receta in recetas %}
+        <div class="col-md-4 mb-4">
+            <div class="card bg-dark text-white h-100">
+                <img src="{{ receta.imagen.url }}" class="card-img-top" alt="{{ receta.nombre }}" style="height: 200px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ receta.nombre }}</h5>
+                    <p class="card-text flex-grow-1">{{ receta.ingredientes|truncatewords:15 }}</p>
+                    <a href="{% url 'receta-detail' pk=receta.pk %}" class="btn btn-danger mt-auto">Ver Receta</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-white">No hay recetas disponibles en este momento.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

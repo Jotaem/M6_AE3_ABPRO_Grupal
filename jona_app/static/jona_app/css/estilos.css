@@ -1,0 +1,55 @@
+body {
+    background-color: #141414;
+    /* Añadimos un padding-top para que el contenido no quede oculto bajo el navbar fijo */
+    padding-top: 56px; 
+}
+
+.navbar {
+    /* Fondo semi-transparente que se vuelve sólido al hacer scroll (efecto avanzado) */
+    background-color: rgba(20, 20, 20, 0.5);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.navbar-brand.netflix-brand {
+    color: #e50914 !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.hero-section {
+    height: 60vh; /* Ocupa el 60% de la altura de la pantalla */
+    color: white;
+    
+    /* Centra el contenido vertical y horizontalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    /* ruta relativa a nuestra imagen local */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/hero.jpg');
+    
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-text {
+    /* Efecto de sombra para que el texto resalte */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* --- ESTILOS PARA LAS TARJETAS (EXISTENTES) --- */
+.movie-card {
+    background-color: transparent;
+    border: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.movie-card .card-img-top {
+    border-radius: 5px;
+}

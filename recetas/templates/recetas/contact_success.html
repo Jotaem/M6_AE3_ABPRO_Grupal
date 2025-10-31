@@ -1,0 +1,14 @@
+{% extends 'jona_app/_base.html' %}
+{% block title %}Mensaje Enviado{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="padding-top: 60px;">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2 text-center">
+            <h1 class="mb-4">¡Gracias por tu mensaje!</h1>
+            <p>Hemos recibido tu consulta y te responderemos pronto.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary">Volver al Inicio</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

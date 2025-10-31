@@ -1,0 +1,36 @@
+{% extends 'jona_app/_base.html' %}
+{% load static %}
+
+{% block title %}{{ receta.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <h1 class="mb-4">{{ receta.nombre }}</h1>
+            
+            <img src="{{ receta.imagen.url }}" class="img-fluid rounded mb-4" alt="{{ receta.nombre }}" style="max-height: 500px; width: 100%; object-fit: cover;">
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Ingredientes</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ receta.ingredientes|linebreaks }}</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Instrucciones</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ receta.instrucciones|linebreaks }}</p>
+                </div>
+            </div>
+
+            <a href="{% url 'home' %}" class="btn btn-secondary">Volver a la lista</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
